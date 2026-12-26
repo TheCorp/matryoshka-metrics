@@ -39,7 +39,7 @@
     </div>
     <div class="band-actions">
       <button class="btn btn-primary" id="download-csv" type="button">↓ Download data (CSV)</button>
-      <a class="btn btn-ghost" href="https://docs.google.com/spreadsheets/d/1pgBeE6D-L3XBZvtlhYzdG37uoS1JA3mVX2HH2Vb8o3Y/edit" target="_blank" rel="noopener">Source spreadsheet ↗</a>
+      <a class="btn btn-ghost" href="data.json" target="_blank" rel="noopener">Raw data (JSON) ↗</a>
     </div>
   </div>
 </header>
@@ -392,7 +392,7 @@
         monthly-average August coverage is higher (~95%), because Reuters was measuring a point in
         time against peak-season demand with a different basket, but the direction is the same.
         Read all the stacks as estimates, not an exact balance. Output and the demand curve are fixed
-        industry/model estimates in this page, not spreadsheet series; the import segment updates from
+        industry/model estimates in this page, not dataset series; the import segment updates from
         the sheet’s gasoline-imports series, and the red segment is recomputed from it.</p>
     </div>
   </section>
@@ -461,7 +461,7 @@
           typical November demand at ≤3.1 Mt). Its red hatched “missing” segment is derived as
           seasonal demand − (output + imports) where positive and both supply figures are known —
           a residual likely covered by stock draws and rationing, not a measured stock change.
-          Only the import segment comes from the spreadsheet.</li>
+          Only the import segment comes from the dataset.</li>
         <li><b>Single-month budget balance and oil-and-gas revenues</b> = year-to-date difference within the calendar year. <b>Inflation SAAR</b> = annualised seasonally-adjusted monthly CPI from the central bank.</li>
       </ul>
       <h3>Known weaknesses — read before quoting</h3>
@@ -482,22 +482,19 @@
         <li><b>Gold:</b> CBR reserves data, World Gold Council central-bank updates, World Bank Pink Sheet prices.</li>
         <li><b>Fuel:</b> Reuters/LSEG, Kpler, Vortexa, CREA, IEA Oil Market Report. <b>Oil &amp; FX:</b> Ministry of Economy Urals reference price, CBR official exchange rates.</li>
       </ul>
-      <h3>Live data &amp; the embedded snapshot</h3>
-      <p>On load, this page tries to fetch the latest figures directly from the working Google Sheet
-        (the “Monthly” tab) and re-renders every chart and headline card from it; the badge in the header
-        says whether you are looking at live sheet data or the embedded snapshot from
+      <h3>Data file &amp; the embedded snapshot</h3>
+      <p>On load, this page fetches the latest figures from <code>data.json</code> next to it
+        and re-renders every chart and headline card from it; the badge in the header
+        says whether you are looking at the data file or the embedded snapshot from
         <time datetime="2026-12-26T09:18:00+08:00">26 Dec 2026, 09:18 CST (UTC+8)</time>.
-        Live mode requires the sheet’s sharing to be set to <b>“anyone with the link can view”</b>
-        (or Publish to web) — there is no API key or credential in the page, and it can only read what a
-        public link could read. If the sheet is private, unreachable, or its layout has changed, the page
-        silently falls back to the snapshot, so this single HTML file keeps working offline and can be
-        dropped into any static host or repository as-is. New month columns appended to the sheet are
-        picked up automatically; per-value source links and notes in the explorer come from the snapshot,
-        so a brand-new month may show values before its source notes appear here.</p>
+        The maintainer keeps the working dataset private and publishes only this exported
+        data file. If the fetch fails, the page silently falls back to the snapshot.
+        New months appended to the data file are picked up automatically; per-value source
+        links and notes in the explorer come from the snapshot, so a brand-new month may
+        show values before its source notes appear here.</p>
       <p>Every individual value carries its own source link — open any metric in the explorer above, or
-        download the CSV, which includes source name, source URL and notes for all 51 series.
-        The working spreadsheet mirrors this dataset:
-        <a href="https://docs.google.com/spreadsheets/d/1pgBeE6D-L3XBZvtlhYzdG37uoS1JA3mVX2HH2Vb8o3Y/edit" target="_blank" rel="noopener">Russia economic stress metrics — monthly 2025–2026 ↗</a></p>
+        download the CSV, which includes source name, source URL and notes for all 51 series,
+        or the raw <a href="data.json">data.json</a>.</p>
       <div class="band-actions" style="margin-top:14px">
         <button class="btn btn-plain" id="download-csv-2" type="button">↓ Download data (CSV)</button>
       </div>

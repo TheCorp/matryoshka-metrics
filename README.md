@@ -19,11 +19,10 @@ Monthly series from January 2025, updated as new data publishes:
 
 ## How the data works
 
-The site has no build step and no dependencies — just `index.html` + `style.css` + `app.js`. On load it fetches live data from a public Google Sheet (51 monthly metrics, anyone-with-link view) and merges it over an embedded snapshot, so new months and metrics appear automatically when the sheet is updated. If the fetch fails, it falls back to the embedded snapshot and says so.
+The site has no build step and no dependencies — just `index.html` + `style.css` + `app.js` + `data.json`. On load it fetches `data.json` (51 monthly metrics, exported from the maintainer's private working dataset) and merges it over an embedded snapshot; if the fetch fails it falls back to the snapshot and says so.
 
-Data sheet: https://docs.google.com/spreadsheets/d/1pgBeE6D-L3XBZvtlhYzdG37uoS1JA3mVX2HH2Vb8o3Y/edit
 
-Conventions: blank = not published / not found, never zero (except entered zeros, e.g. suspended operations). Derived series are labelled. Every value in the sheet's Sources tab carries its source URL. CBR gold sales are shown positive = sold.
+Conventions: blank = not published / not found, never zero (except entered zeros, e.g. suspended operations). Derived series are labelled. Every value carries its source URL in the explorer/CSV. CBR gold sales are shown positive = sold.
 
 ## Caveats
 
