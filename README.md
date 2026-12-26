@@ -2,7 +2,7 @@
 
 A dashboard for understanding the Russian economy and how the war, energy, and trade affect its fiscal, debt, and deficit situation. Every doll you open is another deficit.
 
-**Live dashboard:** serve this repo with any static host (or GitHub Pages) and open `index.html`. Structure: `index.html` (markup + styles) and `app.js` (data, charts, live Sheet fetch).
+**Live dashboard:** serve this repo with any static host (or GitHub Pages) and open `index.html`. Structure: `index.html` (markup), `style.css`, and `app.js` (data, charts, live Sheet fetch).
 
 ## What it tracks
 
@@ -19,7 +19,7 @@ Monthly series from January 2025, updated as new data publishes:
 
 ## How the data works
 
-The site has no build step and no dependencies — just `index.html` + `app.js`. On load it fetches live data from a public Google Sheet (51 monthly metrics, anyone-with-link view) and merges it over an embedded snapshot, so new months and metrics appear automatically when the sheet is updated. If the fetch fails, it falls back to the embedded snapshot and says so.
+The site has no build step and no dependencies — just `index.html` + `style.css` + `app.js`. On load it fetches live data from a public Google Sheet (51 monthly metrics, anyone-with-link view) and merges it over an embedded snapshot, so new months and metrics appear automatically when the sheet is updated. If the fetch fails, it falls back to the embedded snapshot and says so.
 
 Data sheet: https://docs.google.com/spreadsheets/d/1pgBeE6D-L3XBZvtlhYzdG37uoS1JA3mVX2HH2Vb8o3Y/edit
 
