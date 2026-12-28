@@ -10,7 +10,7 @@
 <meta name="description" content="Monthly tracking of stress on Russia's economy, debt and deficit: federal budget balance, National Wealth Fund liquid assets, OFZ issuance, CBR gold sales, rates, inflation and refined-fuel imports. Jan 2025–Dec 2026." />
 <!--
   Single-file dashboard: all data is embedded in the DATA block in the script
-  below (51 monthly series, Jan 2025–Dec 2026), so this file can be dropped
+  below (58 monthly series, Jan 2025–Dec 2026), so this file can be dropped
   into any static host or repo as-is. To update, regenerate the DATA block
   from the source CSV (metric_id, metric_label, unit, month, value,
   source_url, source_name, notes) and bump the "updated" timestamp in the header.
@@ -56,7 +56,7 @@
     <a href="#gold">Gold</a>
     <a href="#fuel">Fuel</a>
     <a href="#external">Ruble &amp; oil</a>
-    <a href="#explorer">All 51 metrics</a>
+    <a href="#explorer">All 58 metrics</a>
     <a href="#method">Methodology</a>
   </nav>
 
@@ -275,6 +275,18 @@
         mixed with Treasury finals. December 2026 unpublished at build time. Full-year 2025 deficit was
         RUB 5.63 trillion (2.6% of GDP); Jan–Nov 2026 was RUB 4.72 trillion (2.0%).</p>
     </div>
+    <div class="chart-card">
+      <h3>Damper: how much of the oil take is handed back to refiners</h3>
+      <p class="c-sub">Bars: fuel damper payments (RUB bn/month, cash month — settles prior month's supplies;
+        teal below zero = refiners paid the budget, Feb–Mar 2026). Line: oil &amp; gas revenues gross
+        before damper (derived: reported net + damper).</p>
+      <div id="chart-damper"></div>
+      <p class="chart-note">Source: Ministry of Finance oil &amp; gas revenue table. The damper is netted
+        inside reported oil &amp; gas revenue, not spent as expenditure — so at high Urals prices a large
+        share of the gross take never reaches the budget (Sep 2026: 305.5bn damper of 757.9bn gross-before-damper;
+        including base reverse excise and investment premium, 418.5bn of 870.9bn was handed back).
+        Jan–Nov 2026 damper totalled RUB 2.04tn vs 0.88tn in all of 2025. December 2026 unpublished.</p>
+    </div>
   </section>
 
   <section id="debt">
@@ -420,7 +432,7 @@
   <section id="explorer">
     <div class="section-head">
       <h2>Metric explorer</h2>
-      <p>All 51 series, including the sparse ones that don’t belong on a headline chart — bank liabilities
+      <p>All 58 series, including the sparse ones that don’t belong on a headline chart — bank liabilities
         to the central bank, troubled loans, the current account, Indian vostro estimates. Search, pick a
         metric, and read its definition, latest value, sources and full monthly table.</p>
     </div>
@@ -494,7 +506,7 @@
         links and notes in the explorer come from the snapshot, so a brand-new month may
         show values before its source notes appear here.</p>
       <p>Every individual value carries its own source link — open any metric in the explorer above, or
-        download the CSV, which includes source name, source URL and notes for all 51 series,
+        download the CSV, which includes source name, source URL and notes for all 58 series,
         or the raw <a href="data.json">data.json</a>.</p>
       <div class="band-actions" style="margin-top:14px">
         <button class="btn btn-plain" id="download-csv-2" type="button">↓ Download data (CSV)</button>

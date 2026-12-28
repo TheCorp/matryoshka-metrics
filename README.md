@@ -15,11 +15,12 @@ Monthly series from January 2025, updated as new data publishes:
 - **CBR liquidity** — repo operations, banks' liabilities to the central bank, structural liquidity deficit
 - **Reserves & gold** — total international reserves, monetary gold stock and sales
 - **Rates & inflation** — key rate, 10-year OFZ yield, headline/core/SAAR inflation
+- **Damper & buffers** — fuel damper payments vs gross oil & gas revenue, Treasury cash (months of spending), net deposit flow ex-interest, cash in circulation (M0), systemically important banks' share of OFZ placements
 - **Fuel** — refining throughput, refined-product imports by type (with barrels/day equivalents), and a gasoline balance chart (output + imports vs. seasonal demand, missing chunk = stocks & rationing)
 
 ## How the data works
 
-The site has no build step and no dependencies — just `index.html` + `style.css` + `app.js` + `data.json`. On load it fetches `data.json` (51 monthly metrics, exported from the maintainer's private working dataset) and merges it over an embedded snapshot; if the fetch fails it falls back to the snapshot and says so.
+The site has no build step and no dependencies — just `index.html` + `style.css` + `app.js` + `data.json`. On load it fetches `data.json` (58 monthly metrics, exported from the maintainer's private working dataset) and merges it over an embedded snapshot; if the fetch fails it falls back to the snapshot and says so.
 
 
 Conventions: blank = not published / not found, never zero (except entered zeros, e.g. suspended operations). Derived series are labelled. Every value carries its source URL in the explorer/CSV. CBR gold sales are shown positive = sold.
