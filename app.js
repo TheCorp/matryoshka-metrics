@@ -25,6 +25,29 @@ var MONTH_FULL = ["January","February","March","April","May","June","July","Augu
 function monthLabel(ym) { var p = ym.split("-"); return MONTH_NAMES[+p[1]-1] + " " + p[0]; }
 function monthFull(ym) { var p = ym.split("-"); return MONTH_FULL[+p[1]-1] + " " + p[0]; }
 function monthShort(ym) { var p = ym.split("-"); return MONTH_NAMES[+p[1]-1] + " ’" + p[0].slice(2); }
+/* X-axis label indices with guaranteed minimum spacing. Labels are ~44px
+   wide at 11px font; middle-anchored neighbours need ~66px centre-to-centre,
+   but the first (start-anchored) and final (end-anchored) labels extend a
+   full label width toward their neighbour, so those pairs need ~78px.
+   Quarterly by default, sparser on narrow plots; the final month is always
+   shown, dropping any earlier label that would crowd it. */
+function xLabelIndices(n, plotW) {
+  if (n <= 1) return [0];
+  var slot = plotW / (n - 1);
+  var steps = n <= 13 ? [1, 2, 3, 4, 6] : [3, 4, 6, 12];
+  var step = steps[steps.length - 1];
+  for (var s = 0; s < steps.length; s++) {
+    if (slot * steps[s] >= 66) { step = steps[s]; break; }
+  }
+  var idx = [];
+  for (var i = 0; i < n; i += step) idx.push(i);
+  if (idx[idx.length - 1] !== n - 1) {
+    while (idx.length > 1 && (n - 1 - idx[idx.length - 1]) * slot < 78) idx.pop();
+    idx.push(n - 1);
+  }
+  if (idx.length > 2 && (idx[1] - idx[0]) * slot < 78) idx.splice(1, 1);
+  return idx;
+}
 function vals(id) { var m = STATE.metrics[id]; return m ? m.values : []; }
 function latestOf(id) {
   var v = vals(id);
@@ -164,15 +187,12 @@ function renderChart(container, cfg) {
     out.push('<text x="' + (alt0 ? 12 : mL) + '" y="10" font-size="11" font-weight="600" style="fill:var(--muted)">' + esc(cfg.y0.label) + '</text>');
   if (hasRight && cfg.y1 && cfg.y1.label)
     out.push('<text x="' + (mL + W) + '" y="10" text-anchor="end" font-size="11" font-weight="600" style="fill:var(--muted)">' + esc(cfg.y1.label) + '</text>');
-  // x labels: quarterly, plus final month on wide charts
-  var labelEvery = width < 460 ? 6 : 3;
-  for (var i = 0; i < n; i++) {
-    var show = i % labelEvery === 0 || (width >= 560 && i === n - 1);
-    if (!show) continue;
+  // x labels: quarterly + final month, spaced to never overlap
+  xLabelIndices(n, W).forEach(function(i){
     var anchor = i === 0 ? "start" : (i === n - 1 ? "end" : "middle");
     out.push('<text x="' + X(i) + '" y="' + (height - 8) + '" text-anchor="' + anchor +
       '" font-size="11" style="fill:var(--muted)">' + monthShort(months[i]) + '</text>');
-  }
+  });
   // stacked bars (bottom series first)
   var stackSeries = cfg.series.filter(function(s){ return s.type === "stack"; });
   if (stackSeries.length) {
@@ -613,15 +633,12 @@ function renderHypoChart() {
   var halo = ';stroke:var(--surface);stroke-width:3.5;paint-order:stroke';
   out.push('<text x="' + (mL + 3) + '" y="' + (topA + 15) + '" font-size="11.5" font-weight="700" style="fill:var(--muted)' + halo + '">2026 actual</text>');
   out.push('<text x="' + (divider + 8) + '" y="' + (topA + 15) + '" font-size="11.5" font-weight="700" style="fill:var(--gold)' + halo + '">2027 hypothetical</text>');
-  // x labels
-  var labelEvery = width < 460 ? 6 : 3;
-  for (var xi = 0; xi < n; xi++) {
-    if (!(xi % labelEvery === 0 || xi === n - 1)) continue;
-    if (small && xi === 18) continue; // Jul ’27 would collide with Dec ’27
+  // x labels: quarterly + final month, spaced to never overlap
+  xLabelIndices(n, W).forEach(function(xi){
     var anchor = xi === 0 ? "start" : (xi === n - 1 ? "end" : "middle");
     out.push('<text x="' + X(xi) + '" y="' + (height - 8) + '" text-anchor="' + anchor +
       '" font-size="11" style="fill:var(--muted)">' + monthShort(d.months[xi]) + '</text>');
-  }
+  });
   // bars: solid actuals, hatched hypothetical
   d.ops.forEach(function(v, i){
     if (v == null) return;
